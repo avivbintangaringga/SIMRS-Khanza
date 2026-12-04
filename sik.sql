@@ -31228,6 +31228,57 @@ LOCK TABLES `skrining_diabetes_melitus` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `skrining_frailty_syndrome`
+--
+
+DROP TABLE IF EXISTS `skrining_frailty_syndrome`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `skrining_frailty_syndrome` (
+  `no_rawat` varchar(17) NOT NULL,
+  `tanggal` datetime NOT NULL,
+  `resistensi` enum('Tidak','Ya') DEFAULT NULL,
+  `nilai_resistensi` tinyint(4) DEFAULT NULL,
+  `aktivitas` enum('Jarang','Kadang-kadang','Sebagian Besar Waktu','Sepanjang Waktu') DEFAULT NULL,
+  `nilai_aktivitas` tinyint(4) DEFAULT NULL,
+  `penyakit_tidak_pernah` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_kanker` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_gagal_jantung` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_ginjal` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_nyeri_dada` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_serangan_jantung` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_stroke` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_asma` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_nyeri_sendi` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_paru_kronis` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_hipertensi` enum('Ya','Tidak') DEFAULT NULL,
+  `penyakit_diabetes` enum('Ya','Tidak') DEFAULT NULL,
+  `nilai_penyakit` tinyint(4) DEFAULT NULL,
+  `usaha_berjalan` enum('Tidak','Ya') DEFAULT NULL,
+  `nilai_usaha_berjalan` tinyint(4) DEFAULT NULL,
+  `berat_badan` enum('< 5%','>= 5%') DEFAULT NULL,
+  `nilai_berat_badan` tinyint(4) DEFAULT NULL,
+  `nilai_total` tinyint(4) DEFAULT NULL,
+  `hasil_skrining` enum('Rapuh/Renta','Pra-Kerapuhan','Segar & Tidak Rapuh') DEFAULT NULL,
+  `keterangan` varchar(40) DEFAULT NULL,
+  `nip` varchar(20) NOT NULL,
+  PRIMARY KEY (`no_rawat`),
+  KEY `nip` (`nip`),
+  CONSTRAINT `skrining_frailty_syndrome_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `skrining_frailty_syndrome_ibfk_2` FOREIGN KEY (`nip`) REFERENCES `petugas` (`nip`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `skrining_frailty_syndrome`
+--
+
+LOCK TABLES `skrining_frailty_syndrome` WRITE;
+/*!40000 ALTER TABLE `skrining_frailty_syndrome` DISABLE KEYS */;
+/*!40000 ALTER TABLE `skrining_frailty_syndrome` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `skrining_gizi`
 --
 
@@ -39667,4 +39718,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-04-29  6:33:20
+-- Dump completed on 2025-04-29 15:06:49
