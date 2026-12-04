@@ -1,3 +1,24 @@
-/build/
-/dist/
-database.xml
+**/database.xml
+
+# NetBeans private & local settings
+**/nbproject/private/
+**/nbproject/Makefile-*.mk
+**/nbproject/Package-*.bash
+.nb-gradle/
+
+# NetBeans & Ant build directories
+build/
+nbbuild/
+dist/
+nbdist/
+
+# Maven & Gradle build directories (if applicable)
+target/
+.gradle/
+
+# Compiled Java binaries & packages
+*.class
+*.jar
+*.war
+*.ear
+
