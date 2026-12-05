@@ -12,6 +12,11 @@ nbbuild/
 dist/
 nbdist/
 
+**/build/
+**/nbbuild/
+**/dist/
+**/nbdist/
+
 # Maven & Gradle build directories (if applicable)
 target/
 .gradle/
