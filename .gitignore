@@ -1,23 +1,19 @@
-**/database.xml
+# Local database configuration
+database.xml
 
-# NetBeans private & local settings
+# NetBeans private & generated files (requires **/ for nested subprojects)
 **/nbproject/private/
 **/nbproject/Makefile-*.mk
 **/nbproject/Package-*.bash
 .nb-gradle/
 
-# NetBeans & Ant build directories
+# NetBeans & Ant build directories (single names recurse automatically)
 build/
 nbbuild/
 dist/
 nbdist/
 
-**/build/
-**/nbbuild/
-**/dist/
-**/nbdist/
-
-# Maven & Gradle build directories (if applicable)
+# Maven & Gradle build directories
 target/
 .gradle/
 
@@ -26,4 +22,3 @@ target/
 *.jar
 *.war
 *.ear
-
